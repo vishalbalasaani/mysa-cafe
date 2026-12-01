@@ -1,16 +1,10 @@
-export type MenuCategory =
-  | "All"
-  | "Hot Coffee"
-  | "Iced Coffee"
-  | "Signature"
-  | "Non-Coffee";
+export type MenuCategory = "All" | "Hot Coffee" | "Iced Coffee" | "Signature";
 
 export const MENU_CATEGORIES: readonly MenuCategory[] = [
   "All",
   "Hot Coffee",
   "Iced Coffee",
   "Signature",
-  "Non-Coffee",
 ] as const;
 
 export interface MenuItem {
@@ -34,7 +28,7 @@ export const MENU_SECTION_CONTENT = {
   supportingText:
     "Discover thoughtfully prepared coffee, from familiar favourites to signature creations.",
   pricingNote: "Sample prices shown in INR (₹) until confirmed.",
-  emptyCategoryNote: "Non-coffee selections will be added soon.",
+  emptyCategoryNote: "Selections in this category will be added soon.",
 } as const;
 
 /**

@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="relative z-10 w-full bg-[#160B07]">
       <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-8 border-t border-[rgba(232,213,195,0.18)] py-10 sm:py-12 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-t border-[rgba(232,213,195,0.18)] py-8 sm:py-10 md:flex-row md:items-center md:justify-between">
           <SmoothScrollLink
             href="#home"
             className="text-[13px] font-medium uppercase tracking-[0.22em] text-[#F8F3ED] transition-colors duration-200 hover:text-[#D6A17A]"

@@ -82,7 +82,7 @@ function StickyRecedingSheet({
         {withFeather && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -top-36 z-20 h-36 bg-gradient-to-t from-[#160B07] via-[#160B07]/75 to-transparent"
+            className="pointer-events-none absolute inset-x-0 -top-20 z-20 h-20 bg-gradient-to-t from-[#160B07] via-[#160B07]/75 to-transparent"
           />
         )}
 
@@ -146,7 +146,7 @@ export function ScrollSheetPipeline({
       >
         <section
           aria-labelledby="hero-heading"
-          className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#160B07] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+          className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#160B07] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16"
         >
           <div className="pointer-events-none absolute inset-0">
             {heroBackground}
@@ -165,7 +165,7 @@ export function ScrollSheetPipeline({
       >
         <section
           aria-labelledby="about-heading"
-          className="relative flex min-h-[100svh] items-center overflow-hidden border-t border-[rgba(232,213,195,0.16)] bg-[#160B07] py-20 sm:py-24 lg:py-28"
+          className="relative flex min-h-[100svh] items-center overflow-hidden border-t border-[rgba(232,213,195,0.16)] bg-[#160B07] py-14 sm:py-16 lg:py-20"
         >
           {aboutBackground}
           <div className="relative z-10 w-full">{aboutForeground}</div>
@@ -201,10 +201,10 @@ export function ScrollSheetPipeline({
         className="pointer-events-none scroll-mt-0"
         aria-hidden="true"
       />
-      <div className="relative z-40 flex min-h-[100svh] flex-col justify-between bg-[#160B07]">
+      <div className="relative z-40 flex flex-col bg-[#160B07]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-36 z-20 h-36 bg-gradient-to-t from-[#160B07] via-[#160B07]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 -top-20 z-20 h-20 bg-gradient-to-t from-[#160B07] via-[#160B07]/75 to-transparent"
         />
         {contactAndFooter}
       </div>

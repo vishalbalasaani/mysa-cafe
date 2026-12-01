@@ -32,8 +32,8 @@ export function ContactSection() {
       className="relative z-10 bg-[#160B07]"
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-8 lg:px-12">
-        <div className="border-t border-[rgba(232,213,195,0.18)] py-20 sm:py-24 lg:py-28">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="border-t border-[rgba(232,213,195,0.18)] py-14 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <Reveal>
                 <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C58B62]">

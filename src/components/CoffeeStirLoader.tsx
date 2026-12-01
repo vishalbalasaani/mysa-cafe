@@ -11,12 +11,20 @@ const BRAND_CHARS = Array.from("MYSA CAFÉ");
 
 export function CoffeeStirLoader() {
   const [shouldRender, setShouldRender] = useState(!hasPlayedSplash);
-  const [videoSrc, setVideoSrc] = useState<string>("/videos/splash-beans.mp4");
+  const [media, setMedia] = useState<{ src: string; poster: string } | null>(
+    null
+  );
   const [isExiting, setIsExiting] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasTriggeredExitRef = useRef(false);
+  const hasStartedPlayingRef = useRef(false);
+  const mountedAtRef = useRef<number>(Date.now());
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stallTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fallbackExitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null
+  );
 
   const beginExitToHome = useCallback(() => {
     if (hasTriggeredExitRef.current || hasPlayedSplash) return;
@@ -29,48 +37,88 @@ export function CoffeeStirLoader() {
     }, 450);
   }, []);
 
+  const scheduleFallbackExit = useCallback(
+    (minTotalMs = 4600) => {
+      if (fallbackExitTimerRef.current || hasTriggeredExitRef.current) return;
+      const elapsed = Date.now() - mountedAtRef.current;
+      const remaining = Math.max(400, minTotalMs - elapsed);
+      fallbackExitTimerRef.current = setTimeout(beginExitToHome, remaining);
+    },
+    [beginExitToHome]
+  );
+
   useEffect(() => {
     if (hasPlayedSplash) {
       setShouldRender(false);
       return;
     }
 
+    mountedAtRef.current = Date.now();
     const isPortraitOrMobile =
       window.innerWidth < 768 || window.innerHeight > window.innerWidth;
-    const chosenSrc = isPortraitOrMobile
-      ? "/videos/splash-beans-mobile.mp4"
-      : "/videos/splash-beans.mp4";
-    setVideoSrc(chosenSrc);
+    setMedia(
+      isPortraitOrMobile
+        ? {
+            src: "/videos/splash-beans-mobile.mp4",
+            poster: "/images/posters/splash-beans-mobile.jpg",
+          }
+        : {
+            src: "/videos/splash-beans.mp4",
+            poster: "/images/posters/splash-beans.jpg",
+          }
+    );
 
-    const stallFallbackTimer = setTimeout(() => {
+    stallTimerRef.current = setTimeout(() => {
       const v = videoRef.current;
-      if (!v || (v.paused && v.currentTime === 0)) {
+      if (
+        !hasStartedPlayingRef.current &&
+        (!v || (v.paused && v.currentTime < 0.25))
+      ) {
         beginExitToHome();
       }
-    }, 2600);
+    }, 4800);
 
-    const maxTimeoutTimer = setTimeout(beginExitToHome, 6000);
+    const maxTimeoutTimer = setTimeout(beginExitToHome, 8500);
 
     return () => {
-      clearTimeout(stallFallbackTimer);
-      clearTimeout(maxTimeoutTimer);
+      if (stallTimerRef.current) clearTimeout(stallTimerRef.current);
+      if (fallbackExitTimerRef.current) clearTimeout(fallbackExitTimerRef.current);
       if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+      clearTimeout(maxTimeoutTimer);
     };
   }, [beginExitToHome]);
 
   useEffect(() => {
-    if (!shouldRender) return;
+    if (!shouldRender || !media) return;
     const video = videoRef.current;
     if (!video) return;
+
     video.defaultMuted = true;
     video.muted = true;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        setTimeout(beginExitToHome, 1800);
-      });
-    }
-  }, [videoSrc, shouldRender, beginExitToHome]);
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "true");
+
+    const attemptPlay = () => {
+      if (hasTriggeredExitRef.current) return;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // If autoplay is temporarily deferred before metadata settles or blocked
+          // by device battery saver, let the letter cadence finish cleanly.
+          scheduleFallbackExit(4600);
+        });
+      }
+    };
+
+    attemptPlay();
+    video.addEventListener("canplay", attemptPlay, { once: true });
+
+    return () => {
+      video.removeEventListener("canplay", attemptPlay);
+    };
+  }, [media, shouldRender, scheduleFallbackExit]);
 
   if (!shouldRender) {
     return null;
@@ -97,19 +145,28 @@ export function CoffeeStirLoader() {
       >
         {/* Clipped stage housing the falling beans video */}
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-          <video
-            ref={videoRef}
-            key={videoSrc}
-            src={videoSrc}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={beginExitToHome}
-            onError={beginExitToHome}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
-          />
+          {media && (
+            <video
+              ref={videoRef}
+              src={media.src}
+              poster={media.poster}
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onPlaying={() => {
+                hasStartedPlayingRef.current = true;
+                if (stallTimerRef.current) {
+                  clearTimeout(stallTimerRef.current);
+                  stallTimerRef.current = null;
+                }
+              }}
+              onEnded={beginExitToHome}
+              onError={() => scheduleFallbackExit(4400)}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
+            />
+          )}
 
           {/* Subtle center depth scrim for letter clarity */}
           <div

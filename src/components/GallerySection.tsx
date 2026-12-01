@@ -144,7 +144,7 @@ export function GallerySection() {
         onKeyDown={handleKeyDown}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative z-10 flex min-h-[100svh] w-full cursor-pointer touch-pan-y select-none items-end overflow-hidden border-t border-[rgba(232,213,195,0.18)] bg-[#160B07] pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pb-20 focus:outline-none"
+        className="relative z-10 flex min-h-[100svh] w-full cursor-pointer touch-pan-y select-none items-end overflow-hidden border-t border-[rgba(232,213,195,0.18)] bg-[#160B07] pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pb-14 focus:outline-none"
       >
         {/* Full-Page Looping 4K Media Stage */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">

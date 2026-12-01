@@ -209,7 +209,7 @@ export function MenuSection() {
           onKeyDown={handleCarouselKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative flex min-h-[700px] w-full cursor-pointer touch-pan-y select-none flex-col justify-between overflow-hidden sm:min-h-[730px] lg:h-[780px] lg:min-h-0 focus:outline-none"
+          className="relative flex min-h-[640px] w-full cursor-pointer touch-pan-y select-none flex-col justify-between overflow-hidden sm:min-h-[680px] lg:h-[740px] lg:min-h-0 focus:outline-none"
         >
           {/* Layer 1: Existing Café Interior Background */}
           <Image
@@ -264,7 +264,7 @@ export function MenuSection() {
           />
 
           {/* Header & Category Filters */}
-          <div className="relative z-20 mx-auto w-full max-w-[1200px] px-6 pt-10 sm:px-8 sm:pt-12 lg:px-12 lg:pt-14">
+          <div className="relative z-20 mx-auto w-full max-w-[1200px] px-6 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
             <Reveal>
               <div className="max-w-[58ch]">
                 <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C58B62] [text-shadow:0_2px_10px_rgba(22,11,7,0.9)]">
@@ -424,7 +424,7 @@ export function MenuSection() {
 
       {/* Minimal Dot Progress Below the Walnut Table (No Arrow Buttons) */}
       {activeItem && total > 1 && (
-        <div className="bg-[#160B07] px-6 py-5 sm:px-8 sm:py-6 lg:px-12">
+        <div className="bg-[#160B07] px-6 py-3.5 sm:px-8 sm:py-4 lg:px-12">
           <div className="mx-auto flex max-w-[1200px] items-center justify-center">
             <div
               role="tablist"
